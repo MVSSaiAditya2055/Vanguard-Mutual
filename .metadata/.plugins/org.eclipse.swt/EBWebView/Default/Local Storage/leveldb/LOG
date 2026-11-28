@@ -1,3 +1,9 @@
+<<<<<<< HEAD
+2026/11/28-19:23:08.620 ab8c Reusing MANIFEST C:\Users\M V S Sai Aditya\Downloads\vanguard-mutual-insurance\vanguard-mutual-insurance\.metadata\.plugins\org.eclipse.swt\EBWebView\Default\Local Storage\leveldb/MANIFEST-000001
+2026/11/28-19:23:08.621 ab8c Recovering log #3
+2026/11/28-19:23:08.623 ab8c Reusing old log C:\Users\M V S Sai Aditya\Downloads\vanguard-mutual-insurance\vanguard-mutual-insurance\.metadata\.plugins\org.eclipse.swt\EBWebView\Default\Local Storage\leveldb/000003.log 
+=======
 2026/09/22-15:01:43.300 1808 Reusing MANIFEST C:\Users\M V S Sai Aditya\Downloads\vanguard-mutual-insurance\vanguard-mutual-insurance\.metadata\.plugins\org.eclipse.swt\EBWebView\Default\Local Storage\leveldb/MANIFEST-000001
 2026/09/22-15:01:43.303 1808 Recovering log #3
 2026/09/22-15:01:43.309 1808 Reusing old log C:\Users\M V S Sai Aditya\Downloads\vanguard-mutual-insurance\vanguard-mutual-insurance\.metadata\.plugins\org.eclipse.swt\EBWebView\Default\Local Storage\leveldb/000003.log 
+>>>>>>> 5699ec74a4a642aba24253913cffe91cdd85a55e

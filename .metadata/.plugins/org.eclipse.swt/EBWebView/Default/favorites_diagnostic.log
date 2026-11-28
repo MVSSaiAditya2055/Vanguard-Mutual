@@ -87,3 +87,15 @@
 2026-09-22 09:31:43.182: [INFO] BookmarksLoadDropped droppedNodes=0
 2026-09-22 09:31:43.182: [INFO] BookmarksSnapshot Startup total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
 2026-09-22 10:53:47.097: [INFO] BookmarksSnapshot Shutdown total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+<<<<<<< HEAD
+2026-11-28 13:53:08.557: [INFO] CurrentProfilePath: C:\Users\M V S Sai Aditya\Downloads\vanguard-mutual-insurance\vanguard-mutual-insurance\.metadata\.plugins\org.eclipse.swt\EBWebView\Default
+2026-11-28 13:53:08.557: [INFO] Profiles total count: 1
+2026-11-28 13:53:08.557: [INFO] Profile: name=Profile 1 path=C:\Users\M V S Sai Aditya\Downloads\vanguard-mutual-insurance\vanguard-mutual-insurance\.metadata\.plugins\org.eclipse.swt\EBWebView\Default lastActive=null
+2026-11-28 13:53:08.557: [INFO] LastUsedProfileDir: C:\Users\M V S Sai Aditya\Downloads\vanguard-mutual-insurance\vanguard-mutual-insurance\.metadata\.plugins\org.eclipse.swt\EBWebView\Default
+2026-11-28 13:53:08.557: [INFO] OnDoneLoading sync enabled: 0
+2026-11-28 13:53:08.557: [INFO] BookmarkModelLoaded, ids_reassigned: 0
+2026-11-28 13:53:08.557: [INFO] BookmarksLoadDropped droppedNodes=0
+2026-11-28 13:53:08.557: [INFO] BookmarksSnapshot Startup total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-11-28 13:58:37.954: [INFO] BookmarksSnapshot Shutdown total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+=======
+>>>>>>> 5699ec74a4a642aba24253913cffe91cdd85a55e
