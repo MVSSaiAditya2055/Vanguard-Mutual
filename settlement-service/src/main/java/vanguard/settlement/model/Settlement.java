@@ -17,13 +17,13 @@ public class Settlement {
 	@Column(name = "settlement_id")
 	private Long settlementId;
 
-	@Column(name = "claim_id", nullable = false)
+	@Column(name = "claim_id", nullable = false, unique = true)
 	private Long claimId;
 
 	@Column(name = "approved_amount", nullable = false)
 	private BigDecimal approvedAmount;
 
-	// PENDING, PAID, FAILED
+	// PENDING, PAID
 	@Column(name = "payment_status", nullable = false)
 	private String paymentStatus;
 

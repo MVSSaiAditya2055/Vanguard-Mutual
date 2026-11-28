@@ -8,6 +8,7 @@ import org.springframework.http.HttpEntity;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
 import org.springframework.stereotype.Component;
+import org.springframework.web.client.HttpStatusCodeException;
 import org.springframework.web.client.RestTemplate;
 
 /**
@@ -42,8 +43,18 @@ public class SettlementClient {
 		try {
 			var response = restTemplate.postForEntity(SETTLEMENT_SERVICE_URL, request, Map.class);
 			return (Map<String, Object>) response.getBody();
+		} catch (HttpStatusCodeException e) {
+			Map<String, Object> error = new HashMap<>();
+			error.put("status", "error");
+			error.put("httpStatus", e.getStatusCode().value());
+			error.put("message", "Settlement Service returned HTTP " + e.getStatusCode().value() + ": " + e.getResponseBodyAsString());
+			return error;
 		} catch (Exception e) {
-			return Map.of("status", "error", "message", "Settlement Service unreachable: " + e.getMessage());
+			Map<String, Object> error = new HashMap<>();
+			error.put("status", "error");
+			error.put("httpStatus", 503);
+			error.put("message", "Settlement Service unreachable: " + e.getMessage());
+			return error;
 		}
 	}
 }

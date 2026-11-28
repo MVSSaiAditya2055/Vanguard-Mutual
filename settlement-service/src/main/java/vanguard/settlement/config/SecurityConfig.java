@@ -7,6 +7,7 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
+import org.springframework.security.oauth2.jwt.BadJwtException;
 import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.security.oauth2.jwt.JwtDecoder;
 import org.springframework.security.oauth2.server.resource.authentication.JwtAuthenticationConverter;
@@ -17,6 +18,7 @@ import org.springframework.web.cors.CorsConfigurationSource;
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 
 import io.jsonwebtoken.Claims;
+import io.jsonwebtoken.JwtException;
 import vanguard.settlement.service.JwtValidationService;
 
 @Configuration
@@ -66,14 +68,18 @@ public class SecurityConfig {
 	@Bean
 	JwtDecoder decoder() {
 		return token -> {
-			Claims claims = jwtValidationService.validateToken(token);
-			return new Jwt(
-					token,
-					claims.getIssuedAt().toInstant(),
-					claims.getExpiration().toInstant(),
-					Map.of("alg", "HS256"),
-					claims
-			);
+			try {
+				Claims claims = jwtValidationService.validateToken(token);
+				return new Jwt(
+						token,
+						claims.getIssuedAt().toInstant(),
+						claims.getExpiration().toInstant(),
+						Map.of("alg", "HS256"),
+						claims
+				);
+			} catch (JwtException | IllegalArgumentException e) {
+				throw new BadJwtException("Invalid or expired JWT token", e);
+			}
 		};
 	}
 

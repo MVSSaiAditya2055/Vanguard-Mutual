@@ -26,7 +26,8 @@ public class GatewayController {
 	@RequestMapping("/{service}/**")
 	public ResponseEntity<String> route(@PathVariable String service,
 			HttpServletRequest request,
-			@RequestHeader(value = "Authorization", required = false) String authorization) throws IOException {
+			@RequestHeader(value = "Authorization", required = false) String authorization,
+			@RequestHeader(value = "Content-Type", required = false) String contentType) throws IOException {
 
 		String downstreamPath = request.getRequestURI().substring(("/" + service).length());
 		String query = request.getQueryString();
@@ -34,6 +35,7 @@ public class GatewayController {
 
 		String body = StreamUtils.copyToString(request.getInputStream(), StandardCharsets.UTF_8);
 
-		return GS.invokeInstance(method, service, downstreamPath, query, authorization, body.isBlank() ? null : body);
+		return GS.invokeInstance(method, service, downstreamPath, query, authorization, contentType,
+				body.isBlank() ? null : body);
 	}
 }

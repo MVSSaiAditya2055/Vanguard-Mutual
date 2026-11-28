@@ -23,7 +23,7 @@ public class Claim {
 	@Column(name = "claim_amount", nullable = false)
 	private BigDecimal claimAmount;
 
-	// SUBMITTED, VALIDATED, REJECTED, APPROVED
+	// VALIDATED, REJECTED, APPROVED
 	@Column(name = "status", nullable = false)
 	private String status;
 

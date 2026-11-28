@@ -29,10 +29,11 @@ Maven projects that all share one PostgreSQL database, `vanguard-mutual`.
                                      Client / Adjuster / Policyholder
 ```
 
-* **api-gateway** — single entry point. Routes `/auth/**`, `/policies/**`,
-  `/claims/**`, `/settlements/**` to the right service by its Eureka logical
-  name (`lb://POLICY-SERVICE`, etc.), so calls automatically load-balance
-  across every running instance of a service.
+* **api-gateway** — single entry point. Routes `/{SERVICE-NAME}/**`
+  (e.g. `/AUTH-SERVICE/auth/**`, `/POLICY-SERVICE/policies/**`,
+  `/CLAIM-SERVICE/claims/**`, `/SETTLEMENT-SERVICE/settlements/**`) by looking
+  up Eureka instances via `DiscoveryClient` and round-robining per service
+  across every running instance while preserving downstream HTTP status codes.
 * **eureka-server** — service registry every other service registers with
   and discovers peers through.
 * **auth-service** — registers policyholders/adjusters/admins and issues
@@ -72,7 +73,7 @@ service starts — matching the schema in the brief (`policy_id`, `user_id`,
 `coverage_amount`, `policy_status`, `claim_id`, `policy_id`, `claim_amount`,
 `status`, `settlement_id`, `claim_id`, `approved_amount`, `payment_status`).
 
-If your Postgres username/password differ, update all five
+If your Postgres username/password differ, update all four
 `application.properties` files (auth, policy, claim, settlement — gateway and
 eureka don't touch the DB).
 
@@ -99,44 +100,44 @@ All client traffic goes through the gateway at `http://localhost:8080`.
 ## End-to-end test flow
 
 ```bash
-# 1. Register an admin (creates a policy) and a policyholder (files a claim)
-curl -X POST http://localhost:8080/auth/register \
+# 1. Register an admin (id=1, creates a policy) and a policyholder (id=2, files a claim)
+curl -X POST http://localhost:8080/AUTH-SERVICE/auth/register \
   -H "Content-Type: application/json" \
   -d '{"username":"admin1","password":"pass123","role":"ADMIN"}'
 
-curl -X POST http://localhost:8080/auth/register \
+curl -X POST http://localhost:8080/AUTH-SERVICE/auth/register \
   -H "Content-Type: application/json" \
   -d '{"username":"holder1","password":"pass123","role":"POLICYHOLDER"}'
 
 # 2. Log in as admin, capture the token
-ADMIN_TOKEN=$(curl -s -X POST http://localhost:8080/auth/login \
+ADMIN_TOKEN=$(curl -s -X POST http://localhost:8080/AUTH-SERVICE/auth/login \
   -H "Content-Type: application/json" \
   -d '{"username":"admin1","password":"pass123"}' | python3 -c "import sys,json;print(json.load(sys.stdin)['token'])")
 
-# 3. Create a policy (coverage $10,000, ACTIVE) for user_id=1
-curl -X POST http://localhost:8080/policies \
+# 3. Create a policy (coverage $10,000, ACTIVE) for holder1 (userId=2 from step 1)
+curl -X POST http://localhost:8080/POLICY-SERVICE/policies \
   -H "Authorization: Bearer $ADMIN_TOKEN" \
   -H "Content-Type: application/json" \
-  -d '{"userId":1,"coverageAmount":10000,"policyStatus":"ACTIVE"}'
+  -d '{"userId":2,"coverageAmount":10000,"policyStatus":"ACTIVE"}'
 
 # 4. Log in as the policyholder
-HOLDER_TOKEN=$(curl -s -X POST http://localhost:8080/auth/login \
+HOLDER_TOKEN=$(curl -s -X POST http://localhost:8080/AUTH-SERVICE/auth/login \
   -H "Content-Type: application/json" \
   -d '{"username":"holder1","password":"pass123"}' | python3 -c "import sys,json;print(json.load(sys.stdin)['token'])")
 
 # 5. Submit a claim against policy_id=1 (assuming that's the id returned in step 3)
-curl -X POST http://localhost:8080/claims \
+curl -X POST http://localhost:8080/CLAIM-SERVICE/claims \
   -H "Authorization: Bearer $HOLDER_TOKEN" \
   -H "Content-Type: application/json" \
   -d '{"policyId":1,"claimAmount":4000}'
 # -> Claim Service calls Policy Service; status becomes VALIDATED or REJECTED
 
 # 6. Adjuster (admin here) approves the claim -> Claim Service calls Settlement Service
-curl -X POST http://localhost:8080/claims/1/approve \
+curl -X POST http://localhost:8080/CLAIM-SERVICE/claims/1/approve \
   -H "Authorization: Bearer $ADMIN_TOKEN"
 
 # 7. Execute the payout
-curl -X POST http://localhost:8080/settlements/1/pay \
+curl -X POST http://localhost:8080/SETTLEMENT-SERVICE/settlements/1/pay \
   -H "Authorization: Bearer $ADMIN_TOKEN"
 ```
 
@@ -149,9 +150,9 @@ mvn spring-boot:run -Dspring-boot.run.arguments=--server.port=8092
 ```
 
 It registers under the same Eureka application name (e.g. `POLICY-SERVICE`).
-The Gateway's `lb://POLICY-SERVICE` route and Claim Service's `@LoadBalanced
-RestTemplate` will then round-robin requests across both instances with no
-code changes.
+The Gateway's Eureka `DiscoveryClient` round-robin forwarding (`/POLICY-SERVICE/...`)
+and Claim Service's `@LoadBalanced RestTemplate` will then round-robin requests
+across both instances with no code changes.
 
 ## Testing
 
@@ -163,9 +164,9 @@ you write your first test).
 
 ## Notes / things to adjust before a real deployment
 
-* The JWT secret is a plain string in `application.properties` for all five
-  services — for production, pull it from an environment variable or a
-  secrets manager instead.
+* The JWT secret is a plain string in `application.properties` for all four
+  services (`auth-service`, `policy-service`, `claim-service`, `settlement-service`)
+  — for production, pull it from an environment variable or a secrets manager instead.
 * Roles used throughout: `POLICYHOLDER`, `ADJUSTER`, `ADMIN`.
 * `ddl-auto=update` is convenient for development; swap to a managed
   migration tool (Flyway/Liquibase) before production.

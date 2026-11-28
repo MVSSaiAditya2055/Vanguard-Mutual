@@ -25,11 +25,17 @@ public class SettlementController {
 	}
 
 	// Called by Claim Service (Claim -> Settlement) after claim approval.
-	// createSettlement() always succeeds (no error path exists in the service).
 	@PostMapping
+	@SuppressWarnings("unchecked")
 	public ResponseEntity<Object> createSettlement(@RequestBody Settlement settlement) {
 		Object result = settlementService.createSettlement(settlement);
-		return ResponseEntity.status(HttpStatus.CREATED).body(result);
+		if (result instanceof Settlement) {
+			return ResponseEntity.status(HttpStatus.CREATED).body(result);
+		}
+		Map<String, Object> map = (Map<String, Object>) result;
+		String message = String.valueOf(map.get("message"));
+		HttpStatus status = message.contains("already exists") ? HttpStatus.CONFLICT : HttpStatus.BAD_REQUEST;
+		return ResponseEntity.status(status).body(result);
 	}
 
 	@GetMapping

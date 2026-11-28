@@ -1,0 +1,19 @@
+# Maven build output
+**/target/
+
+# Eclipse / Spring Tool Suite metadata
+.metadata/
+**/.settings/
+**/.classpath
+**/.project
+
+# VS Code workspace settings
+.vscode/
+
+# Node / Frontend artifacts
+frontend/node_modules/
+frontend/dist/
+
+# OS files
+.DS_Store
+Thumbs.db

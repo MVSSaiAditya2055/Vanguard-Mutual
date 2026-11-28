@@ -31,8 +31,9 @@ public class JwtService {
 		return Keys.hmacShaKeyFor(secret.getBytes());
 	}
 
-	public String generateToken(String username, String role) {
+	public String generateToken(Long userId, String username, String role) {
 		Map<String, Object> claims = new HashMap<>();
+		claims.put("userId", userId);
 		claims.put("username", username);
 		claims.put("role", role);
 
