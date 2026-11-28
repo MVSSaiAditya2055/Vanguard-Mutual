@@ -1,0 +1,55 @@
+0:00:00 Microsoft.BrowserList.AddBrowser
+0:00:00 Browser1 Insert active Tab1 at 0
+0:00:00 Tab1 StartNav1 #auto_toplevel
+0:00:00 Tab1 StartNav2 #typed
+0:00:00 Tab1 FinishNav2 ERR_ABORTED
+0:00:00 Tab1 StartNav3 #typed
+0:00:00 Tab1 FinishNav3 ERR_ABORTED
+0:00:00 Tab1 StartNav4 #typed
+0:00:00 Tab1 FinishNav1
+0:00:00 Tab1 PageLoad
+0:00:00 Tab1 FinishNav4
+0:00:00 Tab1 PageLoad
+0:49:01 Tab1 StartNav5 #typed
+0:49:01 Tab1 FinishNav5
+0:49:01 Tab1 PageLoad
+0:53:01 Tab1 StartNav6 #typed
+0:53:01 Tab1 FinishNav6 ERR_ABORTED
+0:53:01 Tab1 StartNav7 #typed
+0:53:01 Tab1 FinishNav7
+0:53:01 Tab1 PageLoad
+0:53:03 Tab1 StartNav8 #typed
+0:53:03 Tab1 FinishNav8
+0:53:03 Tab1 PageLoad
+0:53:59 Tab1 StartNav9 #typed
+0:53:59 Tab1 FinishNav9 ERR_ABORTED
+0:53:59 Tab1 StartNav10 #typed
+0:53:59 Tab1 FinishNav10
+0:53:59 Tab1 PageLoad
+1:07:04 Memory Pressure: Moderate
+1:07:09 Memory Pressure: None
+1:08:50 Memory Pressure: Moderate
+1:08:55 Memory Pressure: None
+1:12:08 Tab1 StartNav11 #typed
+1:12:08 Tab1 FinishNav11
+1:12:08 Tab1 PageLoad
+1:13:45 Memory Pressure: Moderate
+1:13:55 Memory Pressure: None
+1:13:59 Tab1 StartNav12 #typed
+1:13:59 Tab1 FinishNav12
+1:13:59 Tab1 PageLoad
+1:14:07 Tab1 StartNav13 #typed
+1:14:07 Tab1 FinishNav13
+1:14:07 Tab1 PageLoad
+1:16:43 Tab1 StartNav14 #typed
+1:16:43 Tab1 FinishNav14 ERR_ABORTED
+1:16:43 Tab1 StartNav15 #typed
+1:16:43 Tab1 FinishNav15
+1:16:43 Tab1 PageLoad
+1:16:44 Tab1 StartNav16 #typed
+1:16:44 Tab1 FinishNav16
+1:16:44 Tab1 PageLoad
+1:21:55 Tab1 StartNav17 #typed
+1:21:55 Tab1 FinishNav17
+1:21:55 Tab1 PageLoad
+1:22:03 Microsoft.UnloadController.IsUnclosableApp_IsNotWebApp
