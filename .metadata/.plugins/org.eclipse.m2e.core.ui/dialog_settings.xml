@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<section name="Workbench">
+	<section name="MavenProjectImportWizardPage">
+		<list key="rootDirectory">
+			<item value="C:\Users\M V S Sai Aditya\Downloads\vanguard-mutual-insurance\vanguard-mutual-insurance\settlement-service"/>
+			<item value="C:\Users\M V S Sai Aditya\Downloads\vanguard-mutual-insurance\vanguard-mutual-insurance\policy-service"/>
+			<item value="C:\Users\M V S Sai Aditya\Downloads\vanguard-mutual-insurance\vanguard-mutual-insurance\claim-service"/>
+			<item value="C:\Users\M V S Sai Aditya\Downloads\vanguard-mutual-insurance\vanguard-mutual-insurance\auth-service"/>
+			<item value="C:\Users\M V S Sai Aditya\Downloads\vanguard-mutual-insurance\vanguard-mutual-insurance\api-gateway"/>
+			<item value="C:\Users\M V S Sai Aditya\Downloads\vanguard-mutual-insurance\vanguard-mutual-insurance\eureka-server"/>
+		</list>
+		<list key="projectNameTemplate">
+			<item value="[artifactId]"/>
+			<item value="[artifactId]-TRUNK"/>
+			<item value="[artifactId]-[version]"/>
+			<item value="[groupId].[artifactId]"/>
+			<item value="[groupId].[artifactId]-[version]"/>
+			<item value="[name]"/>
+		</list>
+	</section>
+	<section name="org.eclipse.m2e.core.pom.overview">
+	</section>
+	<section name="org.eclipse.m2e.core.pom.dependencies">
+	</section>
+</section>
