@@ -33,3 +33,6 @@
 {"logTime": "1128/135837", "session": "END"}
 =======
 >>>>>>> 5699ec74a4a642aba24253913cffe91cdd85a55e
+{"logTime": "1128/161835", "session": "START"}
+{"logTime": "1128/161835", "level": "INFO", "location": "chrome\\browser\\sessions\\session_service_log.cc:326 EdgeLogSessionServiceMessage", "message": "SessionServiceEvent: kStart - {\r\n   \"crashed\": false,\r\n   \"type\": 0\r\n}\r\n"}
+{"logTime": "1128/161841", "session": "END"}
