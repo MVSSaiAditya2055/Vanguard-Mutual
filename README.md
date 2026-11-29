@@ -162,6 +162,39 @@ Each service ships with `spring-boot-starter-*-test` dependencies. Add
 class is a natural place to begin — none is included here, so add one when
 you write your first test).
 
+## Docker Deployment (Full Stack)
+
+All six Spring Boot microservices, PostgreSQL, and the React/Nginx frontend can
+be built and run together with Docker Compose:
+
+```bash
+# Optional: copy .env.example to .env and customize passwords / JWT_SECRET / FRONTEND_PORT
+cp .env.example .env
+
+# Build and start all containers (Postgres -> Eureka -> Domain Services -> Gateway -> Frontend)
+docker compose up --build -d
+```
+
+Once healthy (give Eureka ~20–30 seconds for all services to register):
+
+* **Frontend Console (Nginx + API proxy):** http://localhost:3000 (set `FRONTEND_PORT=80` on cloud VMs)
+* **API Gateway:** http://localhost:8080
+* **Eureka Dashboard:** http://localhost:9000
+
+Nginx serves the built React app and reverse-proxies `/AUTH-SERVICE/**`,
+`/POLICY-SERVICE/**`, `/CLAIM-SERVICE/**`, and `/SETTLEMENT-SERVICE/**` directly
+to `api-gateway:8080`, so the deployed app works under a single public URL with
+no CORS issues.
+
+To run the frontend locally against local Spring Boot services during development:
+
+```bash
+cd frontend
+npm install
+npm run dev
+# Opens http://localhost:5173 (Vite proxies /{SERVICE-NAME}/** to http://localhost:8080)
+```
+
 ## Notes / things to adjust before a real deployment
 
 * The JWT secret is a plain string in `application.properties` for all four

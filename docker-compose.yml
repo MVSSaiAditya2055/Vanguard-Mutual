@@ -1,0 +1,174 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: vanguard-postgres
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-vanguard-mutual}
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-32055}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-postgres} -d ${POSTGRES_DB:-vanguard-mutual}"]
+      interval: 5s
+      timeout: 5s
+      retries: 15
+    restart: unless-stopped
+    networks:
+      - vanguard-net
+
+  eureka-server:
+    build:
+      context: ./eureka-server
+    container_name: vanguard-eureka
+    environment:
+      SERVER_PORT: 9000
+      EUREKA_URL: http://eureka-server:9000/eureka
+    ports:
+      - "9000:9000"
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://localhost:9000/ || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 15
+      start_period: 20s
+    restart: unless-stopped
+    networks:
+      - vanguard-net
+
+  auth-service:
+    build:
+      context: ./auth-service
+    container_name: vanguard-auth
+    environment:
+      SERVER_PORT: 8081
+      EUREKA_URL: http://eureka-server:9000/eureka
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/${POSTGRES_DB:-vanguard-mutual}
+      SPRING_DATASOURCE_USERNAME: ${POSTGRES_USER:-postgres}
+      SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD:-32055}
+      JWT_SECRET: ${JWT_SECRET:-VanguardMutualInsuranceSuperSecretSigningKey2026!}
+      JWT_EXPIRATION_MS: ${JWT_EXPIRATION_MS:-86400000}
+    ports:
+      - "8081:8081"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      eureka-server:
+        condition: service_healthy
+    restart: unless-stopped
+    networks:
+      - vanguard-net
+
+  policy-service:
+    build:
+      context: ./policy-service
+    container_name: vanguard-policy
+    environment:
+      SERVER_PORT: 8082
+      EUREKA_URL: http://eureka-server:9000/eureka
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/${POSTGRES_DB:-vanguard-mutual}
+      SPRING_DATASOURCE_USERNAME: ${POSTGRES_USER:-postgres}
+      SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD:-32055}
+      JWT_SECRET: ${JWT_SECRET:-VanguardMutualInsuranceSuperSecretSigningKey2026!}
+    ports:
+      - "8082:8082"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      eureka-server:
+        condition: service_healthy
+    restart: unless-stopped
+    networks:
+      - vanguard-net
+
+  claim-service:
+    build:
+      context: ./claim-service
+    container_name: vanguard-claim
+    environment:
+      SERVER_PORT: 8083
+      EUREKA_URL: http://eureka-server:9000/eureka
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/${POSTGRES_DB:-vanguard-mutual}
+      SPRING_DATASOURCE_USERNAME: ${POSTGRES_USER:-postgres}
+      SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD:-32055}
+      JWT_SECRET: ${JWT_SECRET:-VanguardMutualInsuranceSuperSecretSigningKey2026!}
+    ports:
+      - "8083:8083"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      eureka-server:
+        condition: service_healthy
+    restart: unless-stopped
+    networks:
+      - vanguard-net
+
+  settlement-service:
+    build:
+      context: ./settlement-service
+    container_name: vanguard-settlement
+    environment:
+      SERVER_PORT: 8084
+      EUREKA_URL: http://eureka-server:9000/eureka
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/${POSTGRES_DB:-vanguard-mutual}
+      SPRING_DATASOURCE_USERNAME: ${POSTGRES_USER:-postgres}
+      SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD:-32055}
+      JWT_SECRET: ${JWT_SECRET:-VanguardMutualInsuranceSuperSecretSigningKey2026!}
+    ports:
+      - "8084:8084"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      eureka-server:
+        condition: service_healthy
+    restart: unless-stopped
+    networks:
+      - vanguard-net
+
+  api-gateway:
+    build:
+      context: ./api-gateway
+    container_name: vanguard-gateway
+    environment:
+      SERVER_PORT: 8080
+      EUREKA_URL: http://eureka-server:9000/eureka
+    ports:
+      - "8080:8080"
+    depends_on:
+      eureka-server:
+        condition: service_healthy
+      auth-service:
+        condition: service_started
+      policy-service:
+        condition: service_started
+      claim-service:
+        condition: service_started
+      settlement-service:
+        condition: service_started
+    restart: unless-stopped
+    networks:
+      - vanguard-net
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        VITE_API_URL: ""
+    container_name: vanguard-frontend
+    ports:
+      - "${FRONTEND_PORT:-3000}:80"
+    depends_on:
+      api-gateway:
+        condition: service_started
+    restart: unless-stopped
+    networks:
+      - vanguard-net
+
+volumes:
+  postgres_data:
+
+networks:
+  vanguard-net:
+    driver: bridge
