@@ -1,8 +1,9 @@
 # Vanguard Mutual Insurance — Claim Verification & Settlement Engine
 
 Microservices project for Vanguard Mutual: validates policy coverage, takes in
-claims, and executes settlement payouts. Built as six independent Spring Boot
-Maven projects that all share one PostgreSQL database, `vanguard-mutual`.
+claims, and executes settlement payouts. The six independent Spring Boot Maven
+projects are grouped under `backend/` and share one PostgreSQL database,
+`vanguard-mutual`.
 
 ## Architecture
 
@@ -79,7 +80,7 @@ eureka don't touch the DB).
 
 ## Build & run order
 
-From each service folder:
+From each service folder under `backend/`:
 
 ```bash
 mvn clean install
@@ -88,12 +89,12 @@ mvn clean install
 Then start them **in this order** (each in its own terminal), giving each a
 few seconds to register with Eureka before starting the next:
 
-1. `eureka-server` → `mvn spring-boot:run` (check http://localhost:9000)
-2. `policy-service`
-3. `claim-service`
-4. `settlement-service`
-5. `auth-service`
-6. `api-gateway` (check http://localhost:9000 — all five should show as `UP`)
+1. `backend/eureka-server` → `mvn spring-boot:run` (check http://localhost:9000)
+2. `backend/policy-service`
+3. `backend/claim-service`
+4. `backend/settlement-service`
+5. `backend/auth-service`
+6. `backend/api-gateway` (check http://localhost:9000 — all five should show as `UP`)
 
 All client traffic goes through the gateway at `http://localhost:8080`.
 
@@ -175,6 +176,9 @@ cp .env.example .env
 docker compose up --build -d
 ```
 
+The Compose file builds each backend image from its corresponding
+`backend/<service>` directory.
+
 Once healthy (give Eureka ~20–30 seconds for all services to register):
 
 * **Frontend Console (Nginx + API proxy):** http://localhost:3000 (set `FRONTEND_PORT=80` on cloud VMs)
@@ -194,6 +198,28 @@ npm install
 npm run dev
 # Opens http://localhost:5173 (Vite proxies /{SERVICE-NAME}/** to http://localhost:8080)
 ```
+
+## Deploy to Render (free preview)
+
+The root [`render.yaml`](./render.yaml) is a Render Blueprint for all six
+backend services, a static React frontend, and a shared Render Postgres
+database. Push this repository to GitHub, then in Render choose **New → Blueprint**
+and select the repository. Review the resources and choose the Free plan before
+applying the Blueprint. The Blueprint generates one `JWT_SECRET` shared by all
+JWT/resource services. The frontend URL is supplied to the Vite build from the
+gateway URL.
+
+The Blueprint uses each backend's Dockerfile from `backend/`, registers
+instances in Eureka using their public HTTPS URLs, and connects to Postgres
+using Render-provided host and credential variables. Once deployed, open the
+`vanguard-frontend` static-site URL.
+
+Free instances are suitable for demos, not production. Render spins down idle
+free web services after 15 minutes; the first request after a spin-down can
+take about a minute, and separate free microservices may be asleep when Eureka
+tries to route to them. Free web services also share 750 instance-hours per
+workspace per month. A free Render Postgres database has a 1 GB limit and
+expires 30 days after creation, so back up or migrate the data before then.
 
 ## Notes / things to adjust before a real deployment
 

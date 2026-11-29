@@ -1,0 +1,257 @@
+services:
+  - type: web
+    name: vanguard-eureka
+    runtime: docker
+    dockerfilePath: ./backend/eureka-server/Dockerfile
+    dockerContext: ./backend/eureka-server
+    plan: free
+    region: oregon
+    envVars:
+      - key: SERVER_PORT
+        value: "9000"
+
+  - type: web
+    name: vanguard-auth
+    runtime: docker
+    dockerfilePath: ./backend/auth-service/Dockerfile
+    dockerContext: ./backend/auth-service
+    plan: free
+    region: oregon
+    envVars:
+      - key: SERVER_PORT
+        value: "8081"
+      - key: EUREKA_HOSTNAME
+        fromService:
+          type: web
+          name: vanguard-eureka
+          envVarKey: RENDER_EXTERNAL_HOSTNAME
+      - key: EUREKA_SCHEME
+        value: https
+      - key: EUREKA_PORT
+        value: "443"
+      - key: EUREKA_INSTANCE_PREFER_IP_ADDRESS
+        value: "false"
+      - key: EUREKA_INSTANCE_SECURE_PORT_ENABLED
+        value: "true"
+      - key: EUREKA_INSTANCE_NON_SECURE_PORT_ENABLED
+        value: "false"
+      - key: DB_HOST
+        fromDatabase:
+          name: vanguard-postgres
+          property: host
+      - key: DB_PORT
+        fromDatabase:
+          name: vanguard-postgres
+          property: port
+      - key: DB_NAME
+        fromDatabase:
+          name: vanguard-postgres
+          property: database
+      - key: DB_USER
+        fromDatabase:
+          name: vanguard-postgres
+          property: user
+      - key: DB_PASSWORD
+        fromDatabase:
+          name: vanguard-postgres
+          property: password
+      - fromGroup: vanguard-shared
+
+  - type: web
+    name: vanguard-policy
+    runtime: docker
+    dockerfilePath: ./backend/policy-service/Dockerfile
+    dockerContext: ./backend/policy-service
+    plan: free
+    region: oregon
+    envVars:
+      - key: SERVER_PORT
+        value: "8082"
+      - key: EUREKA_HOSTNAME
+        fromService:
+          type: web
+          name: vanguard-eureka
+          envVarKey: RENDER_EXTERNAL_HOSTNAME
+      - key: EUREKA_SCHEME
+        value: https
+      - key: EUREKA_PORT
+        value: "443"
+      - key: EUREKA_INSTANCE_PREFER_IP_ADDRESS
+        value: "false"
+      - key: EUREKA_INSTANCE_SECURE_PORT_ENABLED
+        value: "true"
+      - key: EUREKA_INSTANCE_NON_SECURE_PORT_ENABLED
+        value: "false"
+      - key: DB_HOST
+        fromDatabase:
+          name: vanguard-postgres
+          property: host
+      - key: DB_PORT
+        fromDatabase:
+          name: vanguard-postgres
+          property: port
+      - key: DB_NAME
+        fromDatabase:
+          name: vanguard-postgres
+          property: database
+      - key: DB_USER
+        fromDatabase:
+          name: vanguard-postgres
+          property: user
+      - key: DB_PASSWORD
+        fromDatabase:
+          name: vanguard-postgres
+          property: password
+      - fromGroup: vanguard-shared
+
+  - type: web
+    name: vanguard-claim
+    runtime: docker
+    dockerfilePath: ./backend/claim-service/Dockerfile
+    dockerContext: ./backend/claim-service
+    plan: free
+    region: oregon
+    envVars:
+      - key: SERVER_PORT
+        value: "8083"
+      - key: EUREKA_HOSTNAME
+        fromService:
+          type: web
+          name: vanguard-eureka
+          envVarKey: RENDER_EXTERNAL_HOSTNAME
+      - key: EUREKA_SCHEME
+        value: https
+      - key: EUREKA_PORT
+        value: "443"
+      - key: EUREKA_INSTANCE_PREFER_IP_ADDRESS
+        value: "false"
+      - key: EUREKA_INSTANCE_SECURE_PORT_ENABLED
+        value: "true"
+      - key: EUREKA_INSTANCE_NON_SECURE_PORT_ENABLED
+        value: "false"
+      - key: DB_HOST
+        fromDatabase:
+          name: vanguard-postgres
+          property: host
+      - key: DB_PORT
+        fromDatabase:
+          name: vanguard-postgres
+          property: port
+      - key: DB_NAME
+        fromDatabase:
+          name: vanguard-postgres
+          property: database
+      - key: DB_USER
+        fromDatabase:
+          name: vanguard-postgres
+          property: user
+      - key: DB_PASSWORD
+        fromDatabase:
+          name: vanguard-postgres
+          property: password
+      - fromGroup: vanguard-shared
+
+  - type: web
+    name: vanguard-settlement
+    runtime: docker
+    dockerfilePath: ./backend/settlement-service/Dockerfile
+    dockerContext: ./backend/settlement-service
+    plan: free
+    region: oregon
+    envVars:
+      - key: SERVER_PORT
+        value: "8084"
+      - key: EUREKA_HOSTNAME
+        fromService:
+          type: web
+          name: vanguard-eureka
+          envVarKey: RENDER_EXTERNAL_HOSTNAME
+      - key: EUREKA_SCHEME
+        value: https
+      - key: EUREKA_PORT
+        value: "443"
+      - key: EUREKA_INSTANCE_PREFER_IP_ADDRESS
+        value: "false"
+      - key: EUREKA_INSTANCE_SECURE_PORT_ENABLED
+        value: "true"
+      - key: EUREKA_INSTANCE_NON_SECURE_PORT_ENABLED
+        value: "false"
+      - key: DB_HOST
+        fromDatabase:
+          name: vanguard-postgres
+          property: host
+      - key: DB_PORT
+        fromDatabase:
+          name: vanguard-postgres
+          property: port
+      - key: DB_NAME
+        fromDatabase:
+          name: vanguard-postgres
+          property: database
+      - key: DB_USER
+        fromDatabase:
+          name: vanguard-postgres
+          property: user
+      - key: DB_PASSWORD
+        fromDatabase:
+          name: vanguard-postgres
+          property: password
+      - fromGroup: vanguard-shared
+
+  - type: web
+    name: vanguard-api-gateway
+    runtime: docker
+    dockerfilePath: ./backend/api-gateway/Dockerfile
+    dockerContext: ./backend/api-gateway
+    plan: free
+    region: oregon
+    envVars:
+      - key: SERVER_PORT
+        value: "8080"
+      - key: EUREKA_HOSTNAME
+        fromService:
+          type: web
+          name: vanguard-eureka
+          envVarKey: RENDER_EXTERNAL_HOSTNAME
+      - key: EUREKA_SCHEME
+        value: https
+      - key: EUREKA_PORT
+        value: "443"
+      - key: EUREKA_INSTANCE_PREFER_IP_ADDRESS
+        value: "false"
+      - key: EUREKA_INSTANCE_SECURE_PORT_ENABLED
+        value: "true"
+      - key: EUREKA_INSTANCE_NON_SECURE_PORT_ENABLED
+        value: "false"
+
+  - type: web
+    name: vanguard-frontend
+    runtime: static
+    rootDir: frontend
+    buildCommand: npm ci && npm run build
+    staticPublishPath: dist
+    envVars:
+      - key: VITE_API_URL
+        fromService:
+          type: web
+          name: vanguard-api-gateway
+          envVarKey: RENDER_EXTERNAL_URL
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
+
+databases:
+  - name: vanguard-postgres
+    plan: free
+    region: oregon
+    databaseName: vanguard-mutual
+    user: vanguard
+
+envVarGroups:
+  - name: vanguard-shared
+    envVars:
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_EXPIRATION_MS
+        value: "86400000"
