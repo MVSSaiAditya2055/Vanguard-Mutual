@@ -245,7 +245,7 @@ databases:
   - name: vanguard-postgres
     plan: free
     region: oregon
-    databaseName: vanguard-mutual
+    databaseName: vanguard_mutual
     user: vanguard
 
 envVarGroups:
