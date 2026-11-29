@@ -1527,3 +1527,6 @@ Binding(CTRL+SHIFT+T,
 		,,true),null),
 	org.eclipse.ui.defaultAcceleratorConfiguration,
 	org.eclipse.ui.contexts.window,,,system)
+
+!ENTRY org.springframework.tooling.boot.ls 1 0 2026-11-29 01:21:22.155
+!MESSAGE DelegatingStreamConnectionProvider - Stopping Boot LS
